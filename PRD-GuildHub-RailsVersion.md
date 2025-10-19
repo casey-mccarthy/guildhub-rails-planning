@@ -1,11 +1,12 @@
 # Product Requirements Document (PRD)
-## GuildHub - Modern Guild Management Platform
+## GuildHub - Project 1999 EverQuest Guild Management
 ### Ruby on Rails Implementation
 
-**Project Name:** GuildHub (Rails Implementation of EQdkpPlus)
+**Project Name:** GuildHub (Modern DKP System for Project 1999 EverQuest)
 **Version:** 1.0
 **Date:** October 19, 2025
 **Status:** Planning Phase
+**Target Game:** Project 1999 EverQuest (Classic EQ)
 **Target Launch:** Q2 2026
 **License:** GNU Affero General Public License v3
 
@@ -27,37 +28,59 @@
 
 ### 1.1 Problem Statement
 
-EQdkpPlus, a widely-used guild management system for MMORPG communities, has been **archived and is no longer maintained**. Despite this, a large active community continues to rely on it for:
-- Managing guild rosters and character relationships
-- DKP (Dragon Kill Points) systems for fair loot distribution
-- Raid scheduling and attendance tracking
-- Community engagement through news and events
-- Multi-game support with flexible point systems
+EQdkpPlus, a widely-used guild management system for MMORPG communities, has been **archived and is no longer maintained**. The **Project 1999 EverQuest community** has particularly relied on EQdkpPlus for managing classic EverQuest guilds, but faces challenges:
 
-**The community needs a modern, actively maintained solution that preserves familiar workflows while leveraging contemporary web technologies.**
+**Current Pain Points:**
+- EQdkpPlus is no longer maintained (archived 2021)
+- Built on aging PHP technology (5.6-7.4)
+- Generic multi-game design adds unnecessary complexity
+- Lacks modern features (mobile optimization, real-time updates, Discord integration)
+- Difficult to customize for classic EQ-specific needs
+- Security vulnerabilities with no patches
+
+**Project 1999 guilds need:**
+- Modern, maintained DKP tracking system
+- Classic EverQuest-specific features (classes, races, zones, items)
+- Mobile-friendly interface for raid signups
+- Discord integration for notifications
+- Real-time raid tracking
+- Familiar DKP workflows (fixed-price, zero-sum, etc.)
+
+**The P99 community needs a modern, actively maintained solution optimized specifically for classic EverQuest mechanics and workflows.**
 
 ### 1.2 Solution Overview
 
-**GuildHub** is a complete reimplementation of EQdkpPlus using Ruby on Rails 8.x, providing:
+**GuildHub** is a modern guild management system built specifically for **Project 1999 EverQuest**, using Ruby on Rails 8.x:
 
-✅ **100% Feature Parity** with EQdkpPlus core functionality
-✅ **Data Migration Tools** for seamless transition from PHP version
-✅ **Modern Technology Stack** for long-term maintainability
-✅ **Enhanced User Experience** with contemporary UI/UX
-✅ **API-First Architecture** for mobile apps and integrations
-✅ **Active Development & Support** from the community
-✅ **Cloud-Ready Deployment** (Docker, Heroku, AWS, etc.)
+✅ **Classic EQ Optimized** - Built for P99 classes, races, zones, and items
+✅ **100% Core DKP Features** - All essential DKP tracking capabilities
+✅ **Data Migration Tools** - Import from EQdkpPlus seamlessly
+✅ **Modern Technology** - Rails 8.x, mobile-first, real-time updates
+✅ **Discord Integration** - Native Discord bot and notifications
+✅ **P99 Item Database** - Integration with classic EQ item data
+✅ **Active Development** - Maintained by the P99 community
+✅ **Self-Hosted or Cloud** - Deploy anywhere (Docker, cloud platforms)
 
 ### 1.3 Target Audience
 
 **Primary Users:**
-- Existing EQdkpPlus guilds seeking continued support
-- New MMORPG guilds looking for management solutions
-- Multi-guild alliances requiring scalable infrastructure
+- **Project 1999 EverQuest guilds** (Green, Blue, Red servers)
+- Guild leaders and officers managing classic EQ raids
+- Raid leaders coordinating 40-72 person raids
+- DKP masters tracking points across multiple pools
+- Guild members checking standings and signing up for raids
 
-**Geographic Focus:** Global (multi-language support)
+**Secondary Users:**
+- Other classic EverQuest emulator guilds
+- EQEmu server guilds
+- Future: Other classic EverQuest projects
 
-**Community Size:** 500+ active EQdkpPlus installations representing 10,000+ guilds
+**Geographic Focus:** Global (English primary, multi-language future)
+
+**Community Size:**
+- 50+ active P99 raiding guilds estimated
+- 5,000+ active P99 players
+- Target: 30+ guilds in first year
 
 ---
 
@@ -65,38 +88,41 @@ EQdkpPlus, a widely-used guild management system for MMORPG communities, has bee
 
 ### 2.1 Vision Statement
 
-> "To become the premier open-source guild management platform for MMORPG communities, combining the battle-tested workflows of EQdkpPlus with modern web technologies and an engaged development community."
+> "To provide Project 1999 EverQuest guilds with a simple, modern DKP tracking system that integrates seamlessly with Discord and maintains the essential workflows guilds rely on."
 
 ### 2.2 Project Goals
 
 #### Short-Term Goals (6 months)
-1. **MVP Release** with core DKP and member management
-2. **Migration Tools** for existing EQdkpPlus users
-3. **Documentation** comprehensive enough for self-hosting
-4. **Community Feedback** from 10+ pilot guilds
+1. **MVP Release** with core DKP tracking (single pool)
+2. **Discord Authentication** for seamless guild integration
+3. **Migration Tools** for existing EQdkpPlus users
+4. **Mobile-Responsive** interface
+5. **Community Feedback** from 5+ P99 pilot guilds
 
 #### Mid-Term Goals (12 months)
-1. **Feature Parity** with EQdkpPlus core
-2. **Mobile Apps** (iOS/Android) or responsive PWA
-3. **Hosting Platform** for guilds not wanting to self-host
-4. **Plugin Ecosystem** for extensibility
+1. **P99 Guild Adoption** - 30+ guilds using GuildHub
+2. **Discord Bot** - Rich integration with Discord commands
+3. **P99 Item Database** - Auto-populate item names and details
+4. **Analytics Dashboard** - Attendance and loot distribution insights
+5. **Self-Hosting Guides** - Easy deployment for guilds
 
-#### Long-Term Goals (24 months)
-1. **Market Leader** in guild management software
-2. **Integration Marketplace** (Discord, game APIs, etc.)
-3. **Advanced Analytics** for guild performance
-4. **Multi-Game Templates** for instant setup
+#### Long-Term Goals (18-24 months)
+1. **Standard DKP System** for P99 community
+2. **Community-Driven Features** based on guild feedback
+3. **Performance Optimization** for large raid histories
+4. **Optional Managed Hosting** for guilds wanting hosted solution
 
 ### 2.3 Success Criteria
 
 | Metric | Target | Timeline |
 |--------|--------|----------|
-| Active Guilds Migrated | 50+ | 6 months |
-| New Guild Signups | 100+ | 12 months |
-| Monthly Active Users | 5,000+ | 12 months |
-| Plugin/Extensions | 10+ | 18 months |
-| GitHub Stars | 500+ | 12 months |
-| Community Contributors | 20+ | 18 months |
+| P99 Guilds Using GuildHub | 30+ | 12 months |
+| Active Raids Tracked/Week | 200+ | 12 months |
+| Monthly Active Users | 1,500+ | 12 months |
+| Discord Servers Integrated | 30+ | 12 months |
+| GitHub Stars | 100+ | 12 months |
+| Community Contributors | 5+ | 18 months |
+| User Satisfaction (NPS) | > 50 | 12 months |
 
 ---
 
@@ -146,303 +172,308 @@ EQdkpPlus, a widely-used guild management system for MMORPG communities, has bee
 
 ## 4. Core Features & Requirements
 
-### 4.1 Feature Parity Matrix
+### 4.1 Simplified Feature Set
 
-All features from EQdkpPlus will be implemented with modern equivalents:
+**Focus: Essential DKP tracking for P99 EverQuest guilds**
 
-#### Phase 1: MVP (Months 1-4)
+**INCLUDED Features:**
+- ✅ Single DKP pool tracking
+- ✅ Raid creation and logging
+- ✅ Raid attendance tracking
+- ✅ Item awards with DKP deduction
+- ✅ Character management (classes, races, levels)
+- ✅ Main/alt character relationships
+- ✅ DKP standings and reports
+- ✅ Discord authentication
+- ✅ Admin panel for officers
+- ✅ News/announcements
+- ✅ Audit logging
 
-| EQdkpPlus Feature | GuildHub Implementation | Priority | Notes |
-|-------------------|------------------------|----------|-------|
-| User Registration | Devise gem | **P0** | Email confirmation, OAuth optional |
-| Authentication | Devise + JWT | **P0** | API tokens for mobile |
-| RBAC Permissions | Pundit/CanCanCan | **P0** | Policy-based authorization |
-| Member Management | ActiveRecord models | **P0** | Main/alt relationships |
-| Member Ranks | Polymorphic associations | **P0** | Flexible hierarchy |
-| DKP Pools | Multi-tenancy pattern | **P0** | Separate pools per guild |
-| Events Library | CRUD with templates | **P0** | Reusable event types |
-| Raid Creation | Complex form with nested attrs | **P0** | Attendance tracking |
-| Item Awards | Transaction pattern | **P0** | Point deduction with rollback |
-| Point Adjustments | Audit trail with PaperTrail | **P0** | Full history tracking |
+**EXCLUDED Features:**
+- ❌ Multiple DKP pools
+- ❌ Calendar and event signups
+- ❌ Multi-game support
+- ❌ Plugin system
+- ❌ Theme customization
+- ❌ Traditional user registration
+- ❌ Portal widgets
 
-#### Phase 2: Core Features (Months 5-8)
+### 4.2 Feature Implementation
 
-| EQdkpPlus Feature | GuildHub Implementation | Priority | Notes |
-|-------------------|------------------------|----------|-------|
-| Calendar System | FullCalendar.js integration | **P1** | Recurring events |
-| Event Signups | AJAX-driven UI | **P1** | Role selection, status |
-| Articles/News | ActionText (Trix editor) | **P1** | Rich content |
-| Comments | Acts_as_commentable gem | **P1** | Threaded comments |
-| Portal Modules | ViewComponent pattern | **P1** | Reusable widgets |
-| Portal Layouts | Dynamic layout engine | **P1** | Drag-drop in future |
-| File Uploads | ActiveStorage (S3/local) | **P1** | Images, attachments |
-| Notifications | ActionCable + Push | **P1** | Real-time updates |
+#### Phase 1: Foundation (Months 1-2)
 
-#### Phase 3: Advanced Features (Months 9-12)
+| Feature | Implementation | Priority | Notes |
+|---------|---------------|----------|-------|
+| **Discord OAuth** | OmniAuth Discord | **P0** | Primary auth method |
+| **Admin Login** | Devise (username/password) | **P0** | For officers only |
+| **Guild Setup** | Single guild per installation | **P0** | Simple setup |
+| **Character Management** | ActiveRecord with EQ classes/races | **P0** | 14 classes, 12 races |
+| **Main/Alt Linking** | Self-referential association | **P0** | Track alts |
 
-| EQdkpPlus Feature | GuildHub Implementation | Priority | Notes |
-|-------------------|------------------------|----------|-------|
-| Plugin System | Engines + Gems | **P2** | Modular architecture |
-| Theme System | ViewComponent + CSS vars | **P2** | Customizable UI |
-| Multi-language | I18n built-in | **P2** | Community translations |
-| Data Export | CSV/JSON/XML APIs | **P2** | GDPR compliance |
-| Backup/Restore | Rake tasks + Cloud backups | **P2** | Automated backups |
-| Email System | ActionMailer + Sidekiq | **P2** | Background delivery |
-| Cronjobs | Whenever gem | **P2** | Scheduled tasks |
-| API Access | Rails API + Grape/GraphQL | **P2** | Full API coverage |
+#### Phase 2: Core DKP (Months 3-4)
 
-### 4.2 Detailed Requirements
+| Feature | Implementation | Priority | Notes |
+|---------|---------------|----------|-------|
+| **Single DKP Pool** | Simple point tracking | **P0** | No multi-pool complexity |
+| **Raid Creation** | Raid model with zone/boss | **P0** | Classic EQ zones |
+| **Attendance Tracking** | Character attendance per raid | **P0** | Auto-award points |
+| **Item Awards** | Item model with point cost | **P0** | Auto-deduct DKP |
+| **DKP Standings** | Current/earned/spent view | **P0** | Sortable, filterable |
 
-#### 4.2.1 User Management
+#### Phase 3: Polish & Features (Months 5-6)
 
-**REQ-USER-001**: User Registration
-- Email/password registration with Devise
-- Email confirmation required
-- Optional OAuth providers (Discord, Battle.net, Steam)
-- Honeypot spam protection
-- reCAPTCHA v3 integration
+| Feature | Implementation | Priority | Notes |
+|---------|---------------|----------|-------|
+| **News/Announcements** | ActionText for rich content | **P1** | Guild communications |
+| **Discord Bot** | Discord.rb gem | **P1** | !dkp commands |
+| **P99 Item Database** | Seed data from P99 wiki | **P1** | Auto-complete items |
+| **Manual Adjustments** | Point adjustment with reason | **P1** | Officer corrections |
+| **Audit Logging** | PaperTrail | **P1** | Track all changes |
+| **Reports** | DKP analytics & charts | **P1** | Attendance, loot dist |
 
-**REQ-USER-002**: Authentication
-- Secure password hashing (bcrypt)
-- JWT tokens for API access
-- Session management with Redis
-- "Remember Me" with signed cookies
-- Two-factor authentication (optional)
+#### Phase 4: Migration & Launch (Months 7-8)
 
-**REQ-USER-003**: User Profiles
-- Timezone selection (ActiveSupport::TimeZone)
-- Language preference (I18n)
-- Theme selection
-- Avatar upload (ActiveStorage)
-- Privacy settings
+| Feature | Implementation | Priority | Notes |
+|---------|---------------|----------|-------|
+| **Data Migration Tool** | Ruby script for EQdkpPlus import | **P0** | Essential for adoption |
+| **Mobile Optimization** | Responsive Tailwind design | **P1** | Mobile-first |
+| **Performance Tuning** | Query optimization, caching | **P1** | Handle large guilds |
+| **Documentation** | User & admin guides | **P0** | Self-service |
+| **Deployment Guide** | Docker & cloud instructions | **P0** | Easy self-hosting |
 
-**REQ-USER-004**: Authorization (RBAC)
-- Role-based access control (Pundit)
-- Group-based permissions
-- Per-object permissions
-- Permission inheritance
-- Audit logging with PaperTrail
+### 4.3 Detailed Requirements
 
-#### 4.2.2 Member Management
+#### 4.3.1 Authentication & Authorization
 
-**REQ-MEM-001**: Character Profiles
-- Polymorphic User ↔ Character relationship
-- Game-specific profile fields (JSONB storage)
-- Main/Alt character linking
-- Character status (active, inactive, deleted)
-- Rank assignment
-- Profile pictures (ActiveStorage)
-- Custom notes (ActionText)
+**REQ-AUTH-001**: Discord OAuth
+- Users authenticate via Discord OAuth2
+- Auto-link Discord username to character(s)
+- Store Discord ID for bot integration
+- No traditional email/password registration
 
-**REQ-MEM-002**: Ranks
-- Hierarchical rank structure (Ancestry gem)
-- Custom rank names, icons, colors
-- Prefix/suffix display options
-- Sortable positions
-- Rank permissions
+**REQ-AUTH-002**: Admin Authentication
+- Separate admin panel (username/password)
+- Devise for admin users only
+- Officer roles: Guild Leader, Officer, DKP Master
+- Session timeout after 30 minutes
 
-**REQ-MEM-003**: Profile Fields
-- Dynamic field definitions (JSONB schema)
-- Field types: text, number, select, multi-select, date, URL
-- Game-specific field sets
-- Conditional visibility
-- Validation rules
+**REQ-AUTH-003**: Permissions
+- Simple role-based access (Pundit)
+- Roles: Guild Leader, Officer, Member, Guest
+- Guild Leader: Full access
+- Officer: Manage raids, items, adjustments
+- Member: View-only access
+- Guest: Public standings only
 
-#### 4.2.3 DKP System
+#### 4.3.2 Character Management
 
-**REQ-DKP-001**: Multi-Pool Support
-- Unlimited DKP pools per guild
-- Pool-specific configurations
-- Pool ↔ Event mapping (many-to-many)
-- Pool ↔ ItemPool mapping
-- Point history tracking
+**REQ-CHAR-001**: Character Profiles
+- Character name (unique per guild)
+- EverQuest class (14 classes: Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter)
+- EverQuest race (12 races: Human, Barbarian, Erudite, Wood Elf, High Elf, Dark Elf, Half Elf, Dwarf, Troll, Ogre, Halfling, Gnome)
+- Level (1-60)
+- Status: Active, Inactive, Deleted
+- Main/Alt character linking (self-referential)
+- Optional notes field
 
-**REQ-DKP-002**: Events
-- Event type library
-- Default point values
-- Custom icons (upload or icon library)
-- Item pool association
-- Visibility settings
+**REQ-CHAR-002**: Guild Ranks
+- Fixed ranks: Guild Leader, Officer, Member, Recruit
+- Rank displayed on character profile
+- No complex hierarchy needed
+- Permissions tied to officer roles (separate from ranks)
 
-**REQ-DKP-003**: Raids
-- Raid instance management
-- Attendance tracking (many-to-many)
-- Attendee roles
-- Point value override
-- Custom notes (ActionText)
-- Auto Point Adjustments (APA) engine
-- Raid groups/compositions
+**REQ-CHAR-003**: Character-Discord Linking
+- Link Discord user to one or more characters
+- Primary character designation
+- Display Discord avatar on character profile
+- Show online status from Discord
 
-**REQ-DKP-004**: Items
-- Item award tracking
-- Game item ID integration
-- Point cost (manual or automatic)
-- Item pool categorization
-- Award history
-- Rollback capability
+#### 4.2.3 DKP System (Single Pool)
 
-**REQ-DKP-005**: Adjustments
-- Manual point adjustments
-- Adjustment reasons (required)
-- Mass adjustments (bulk operations)
+**REQ-DKP-001**: DKP Pool Management
+- Single DKP pool per guild (simplified design)
+- Guild-level DKP configuration:
+  - Pool name (e.g., "Main Raid DKP")
+  - Point precision (decimals allowed or integers only)
+  - Starting balance for new members (default: 0)
+  - Optional decay rules (percentage per time period)
+  - Optional point caps (maximum balance)
+
+**REQ-DKP-002**: Raid Event Types
+- Predefined event types for P99 raids:
+  - Plane of Fear
+  - Plane of Hate
+  - Plane of Sky
+  - Nagafen
+  - Vox
+  - Innoruuk
+  - Cazic-Thule
+  - Custom raid types
+- Each event type has:
+  - Default point value
+  - Optional icon/image
+  - Description
+
+**REQ-DKP-003**: Raid Tracking
+- Create raid instance with:
+  - Raid date/time
+  - Event type selection
+  - Point value (pre-filled from event type, editable)
+  - Optional notes (ActionText for rich formatting)
+- Attendance tracking:
+  - Add characters to raid attendance list
+  - Track attendance status (present, late, left early)
+  - Points awarded per character
+  - Bulk add/remove attendees
+- Raid history with filtering and search
+
+**REQ-DKP-004**: Item Awards
+- Award items from raids to characters:
+  - Item name (free text or from EQ item database)
+  - Point cost (DKP spent)
+  - Character receiving item
+  - Raid association (which raid drop)
+  - Optional notes
+- Item award history per character
+- Rollback capability (undo item award, restore points)
 - Audit trail with PaperTrail
-- Adjustment approval workflow (optional)
 
-**REQ-DKP-006**: Point Calculation
-- Real-time point balance
-- Historical point tracking
-- Earned vs. Spent reporting
-- Point decay rules (optional)
-- Point caps (optional)
+**REQ-DKP-005**: Manual Adjustments
+- Officers can manually adjust DKP:
+  - Add or subtract points from character(s)
+  - Required reason/note field
+  - Timestamp and admin user tracking
+- Mass adjustments:
+  - Decay application (reduce all balances by %)
+  - Bonus points for entire guild
+  - Correction adjustments
+- Full audit trail with PaperTrail
 
-#### 4.2.4 Calendar & Events
+**REQ-DKP-006**: Point Calculation & Display
+- Real-time current balance per character
+- Balance calculation:
+  - Starting balance
+  - + Points earned (raid attendance)
+  - - Points spent (item awards)
+  - +/- Manual adjustments
+  - - Decay (if enabled)
+- Historical point tracking (transaction log)
+- Reports:
+  - Current standings (all characters sorted by DKP)
+  - Earned vs. Spent summary
+  - Transaction history with filters
+  - Export to CSV
 
-**REQ-CAL-001**: Calendar System
-- Multiple calendar support
-- Calendar colors and icons
-- Public/private calendars
-- Permission-based visibility
-- External calendar sync (iCal)
+#### 4.2.4 Content Management
 
-**REQ-CAL-002**: Events
-- Event creation with rich forms
-- Start/end timestamps (timezone-aware)
-- All-day events
-- Recurring events (IceCube gem)
-- Event capacity limits
-- Role requirements
-- Signup deadlines
-
-**REQ-CAL-003**: Signups
-- Member signup with role selection
-- Signup status (confirmed, tentative, declined)
-- Notes on signup
-- Raid group assignment
-- Guest signup support
-- Signup notifications
-- Auto-confirmation rules
-
-#### 4.2.5 Content Management
-
-**REQ-CMS-001**: Articles
+**REQ-CMS-001**: Announcements
 - Rich text editor (ActionText/Trix)
-- Article categories (nested)
-- Featured articles
-- Scheduled publishing
-- Draft/published states
-- Tags (Acts_as_taggable_on)
-- Preview images
-- View tracking
-- SEO-friendly URLs (FriendlyId)
+- Create guild announcements/news posts
+- Draft and published states
+- Pinned announcements (sticky)
+- View tracking (read counts)
+- Simple categorization (News, Raid, Loot, General)
 
 **REQ-CMS-002**: Comments
-- Nested/threaded comments
-- Comment moderation
-- Markdown support
-- @ mentions
-- Comment voting (optional)
-- Spam protection (Akismet)
+- Simple threaded comments on announcements
+- Comment moderation by officers
+- Basic Markdown support
+- @ mentions for Discord-linked users
+- Edit/delete own comments
 
-#### 4.2.6 Portal System
+#### 4.2.5 Portal/Dashboard
 
-**REQ-PORTAL-001**: Modules
-- Widget/module framework (ViewComponent)
-- Drag-and-drop layout builder (Stimulus.js)
-- Widget permissions
-- Widget settings (JSONB)
-- Collapsible widgets
-- Widget caching
+**REQ-PORTAL-001**: Guild Dashboard
+- Simple dashboard with key information:
+  - Recent announcements
+  - Current DKP standings (top 10)
+  - Recent raids
+  - Recent loot awards
+  - Online Discord members (if connected)
+- ViewComponent-based widgets
+- Simple responsive layout (Tailwind CSS)
 
-**REQ-PORTAL-002**: Layouts
-- Multiple layout templates
-- Route-based layout assignment
-- Responsive grid system (Tailwind CSS)
-- Layout preview
+**REQ-PORTAL-002**: Character Dashboard
+- Personal view for logged-in members:
+  - My DKP balance
+  - My recent raid attendance
+  - My loot history
+  - My characters list
 
 ---
 
-## 5. Modern Enhancements
+## 5. Modern Enhancements (Beyond EQdkpPlus)
 
-### 5.1 Features Beyond EQdkpPlus
+### 5.1 Discord Integration (Primary Enhancement)
 
-#### 5.1.1 Mobile Experience
+**REQ-INT-001**: Discord OAuth Authentication
+- OAuth 2.0 login with Discord (OmniAuth Discord)
+- Automatic account creation on first login
+- Link Discord identity to guild characters
+- Display Discord avatar throughout application
+- Show online/offline status
 
-**REQ-MOB-001**: Progressive Web App (PWA)
-- Service worker for offline support
-- Add to home screen
-- Push notifications
-- Responsive design (mobile-first)
+**REQ-INT-002**: Discord Bot Integration
+- Optional Discord bot (Discord.rb gem)
+- Bot commands:
+  - `/dkp [character]` - Check DKP balance
+  - `/standings` - Top 10 DKP standings
+  - `/raids` - Recent raids
+- Post raid results to Discord channel
+- Post loot awards to Discord channel
+- Configurable webhook URLs per guild
+
+### 5.2 Mobile Experience
+
+**REQ-MOB-001**: Responsive Design
+- Mobile-first responsive design (Tailwind CSS)
 - Touch-optimized interfaces
+- Works on phones, tablets, desktop
+- No dedicated mobile app needed (PWA future consideration)
 
-**REQ-MOB-002**: Mobile API
-- RESTful JSON API
-- GraphQL endpoint (optional)
-- JWT authentication
-- Optimized payloads
-- Image CDN integration
+### 5.3 Real-Time Features
 
-#### 5.1.2 Real-Time Features
-
-**REQ-RT-001**: Live Updates
-- ActionCable WebSocket integration
-- Real-time raid updates
-- Live signup changes
-- Activity feed
-- Online user presence
+**REQ-RT-001**: Live Updates (Hotwire/Turbo)
+- Real-time DKP standings updates
+- Live raid attendance tracking
+- Activity feed on dashboard
+- Turbo Streams for instant updates without page refresh
 
 **REQ-RT-002**: Notifications
-- In-app notifications
-- Email notifications (queued)
-- Browser push notifications
-- Discord webhooks
-- Notification preferences
+- In-app notification system
+- Discord webhook notifications for:
+  - New announcements
+  - DKP adjustments
+  - Raid results posted
+- Email notifications (optional, queued via Solid Queue)
 
-#### 5.1.3 Integration Platform
-
-**REQ-INT-001**: Discord Integration
-- OAuth login with Discord
-- Role sync
-- Event announcements
-- Raid reminders
-- Slash commands
-
-**REQ-INT-002**: Game API Integration
-- WoW Armory integration
-- FFXIV Lodestone integration
-- GW2 API integration
-- Character auto-import
-- Achievement tracking
-
-#### 5.1.4 Analytics & Reporting
+### 5.4 Analytics & Reporting
 
 **REQ-ANA-001**: Guild Analytics
-- Attendance reports
+- Attendance reports (per character, per raid type)
 - Loot distribution analysis
-- Point balance charts
-- Activity trends
-- Member retention metrics
+- DKP balance trends over time (Chart.js)
+- Activity metrics (active raiders)
+- Simple visualizations and charts
 
-**REQ-ANA-002**: Export & Reports
-- CSV exports
-- PDF reports
-- Data visualization (Chart.js)
-- Custom report builder
-- Scheduled reports
+**REQ-ANA-002**: Data Export
+- CSV exports for all major data:
+  - DKP standings
+  - Raid history
+  - Loot awards
+  - Transaction history
+- Print-friendly reports
 
-#### 5.1.5 Developer Features
+### 5.5 Modern Developer Features
 
-**REQ-DEV-001**: API Platform
-- RESTful API (full coverage)
-- GraphQL API (optional)
-- API documentation (Swagger/OpenAPI)
-- Rate limiting
-- API versioning
-
-**REQ-DEV-002**: Webhook System
-- Event webhooks
-- Webhook security (HMAC)
-- Retry logic
-- Webhook logs
+**REQ-DEV-001**: Simple API
+- RESTful JSON API for basic operations:
+  - GET /api/v1/standings
+  - GET /api/v1/raids
+  - GET /api/v1/characters
+- API token authentication for Discord bot
+- Rate limiting (Rack::Attack)
+- JSON:API format
 
 ---
 
@@ -450,102 +481,127 @@ All features from EQdkpPlus will be implemented with modern equivalents:
 
 ### 6.1 Technology Stack
 
-#### Backend
-- **Ruby**: 3.2+ (latest stable)
-- **Rails**: 7.1+ (with Hotwire)
-- **Database**: PostgreSQL 14+ (primary), MySQL 8+ (optional support)
+#### Backend (Rails 8.x)
+- **Ruby**: 3.3+ (latest stable)
+- **Rails**: 8.0+ (with built-in defaults)
+- **Database**: PostgreSQL 16+ (primary)
 - **Cache**: Redis 7+
-- **Background Jobs**: Sidekiq
-- **Search**: PostgreSQL full-text search (or Elasticsearch for large deployments)
+- **Background Jobs**: Solid Queue (Rails 8 built-in)
+- **Search**: PostgreSQL full-text search (pg_search gem)
 
 #### Frontend
+- **Asset Pipeline**: Propshaft (Rails 8 built-in)
 - **JavaScript**: Modern ES6+ with esbuild
-- **CSS Framework**: Tailwind CSS 3+
-- **UI Components**: ViewComponent
+- **CSS Framework**: Tailwind CSS 4.0+
+- **UI Components**: ViewComponent 3+
 - **Interactivity**: Stimulus.js (Hotwire)
 - **Real-time**: Turbo Streams (Hotwire)
-- **Icons**: Heroicons or FontAwesome
+- **Icons**: Heroicons 2+
+- **Charts**: Chart.js 4+ (for DKP analytics)
+
+#### Key Gems
+```ruby
+# Authentication & Authorization
+gem 'devise', '~> 4.9'              # Admin panel auth only
+gem 'omniauth-discord'              # Discord OAuth for users
+gem 'pundit', '~> 2.3'              # Authorization policies
+
+# Rich Features
+gem 'action_text'                   # Rich text (Rails 8 built-in)
+gem 'paper_trail', '~> 15.0'        # Audit trail for DKP changes
+
+# Discord Integration
+gem 'discordrb', '~> 3.5'           # Discord bot (optional)
+
+# Utilities
+gem 'kaminari', '~> 1.2'            # Pagination
+gem 'pg_search', '~> 2.3'           # PostgreSQL search
+gem 'jsonapi-serializer'            # API responses
+```
 
 #### Infrastructure
-- **Web Server**: Puma (concurrent)
+- **Web Server**: Puma 6+ (concurrent)
 - **Reverse Proxy**: Nginx or Caddy
-- **Deployment**: Docker, Kamal, or Capistrano
-- **Cloud Platforms**: AWS, Heroku, DigitalOcean, Railway
-- **Storage**: S3-compatible (AWS S3, Backblaze B2, MinIO)
-- **CDN**: CloudFlare or AWS CloudFront
+- **Deployment**: Docker, Kamal 2.0, or Capistrano
+- **Cloud Platforms**: AWS, DigitalOcean, Railway, Render
+- **Storage**: S3-compatible for avatar uploads (AWS S3, Backblaze B2)
 
 ### 6.2 System Requirements
 
 #### Development
 - Ruby 3.3+
-- PostgreSQL 14+ or MySQL 8+
+- PostgreSQL 16+
 - Redis 7+
-- Node.js 18+ (for asset compilation)
+- Node.js 20+ (for asset compilation)
 - Git
 
-#### Production (Minimum)
+#### Production (Small Guild: <100 members)
+- 1 CPU core
+- 2GB RAM
+- 10GB SSD storage
+- 5GB monthly bandwidth
+
+#### Production (Medium Guild: 100-500 members)
 - 2 CPU cores
 - 4GB RAM
 - 20GB SSD storage
-- 5GB monthly bandwidth
+- 20GB monthly bandwidth
 
-#### Production (Recommended)
+#### Production (Large Guild: 500+ members)
 - 4 CPU cores
 - 8GB RAM
 - 50GB SSD storage
 - 50GB monthly bandwidth
-- CDN integration
 
 ### 6.3 Security Requirements
 
 **REQ-SEC-001**: Authentication Security
-- bcrypt password hashing (cost factor 12)
-- JWT tokens with expiration
-- Session encryption
-- Rate limiting on login
-- Account lockout after failed attempts
+- Discord OAuth (primary - OmniAuth Discord)
+- Admin panel: bcrypt password hashing (cost factor 12) via Devise
+- Session encryption (Rails default)
+- Rate limiting on admin login (Rack::Attack)
+- Account lockout after failed admin login attempts
 
 **REQ-SEC-002**: Data Protection
-- HTTPS required (Let's Encrypt)
-- Content Security Policy (CSP)
-- CORS configuration
-- Encrypted environment variables
-- Secure cookie flags
+- HTTPS required in production (Let's Encrypt)
+- Content Security Policy (CSP) headers
+- Encrypted environment variables (Rails credentials)
+- Secure cookie flags (Rails default)
+- Database connection encryption
 
 **REQ-SEC-003**: Input Validation
 - Strong parameters (Rails default)
-- SQL injection prevention (ActiveRecord)
-- XSS prevention (Rails escaping)
+- SQL injection prevention (ActiveRecord parameterization)
+- XSS prevention (Rails auto-escaping)
 - CSRF protection (Rails default)
-- File upload validation
+- File upload validation (if supporting custom icons)
 
-**REQ-SEC-004**: Compliance
-- GDPR compliance (data export, deletion)
-- Cookie consent
-- Privacy policy
-- Terms of service
-- Audit logging
+**REQ-SEC-004**: Audit & Compliance
+- Full audit trail via PaperTrail (all DKP changes)
+- GDPR compliance (data export, account deletion)
+- Privacy policy (Discord data usage)
+- Officer action logging
 
 ### 6.4 Performance Requirements
 
-**REQ-PERF-001**: Response Times
-- Page load: < 200ms (cached)
-- API requests: < 100ms (p95)
-- Database queries: < 50ms (average)
-- Asset delivery: < 50ms (CDN)
+**REQ-PERF-001**: Response Times (P99 Guild Scale)
+- Page load: < 300ms (cached)
+- DKP standings page: < 500ms
+- API requests: < 200ms (p95)
+- Database queries: < 100ms (average)
 
-**REQ-PERF-002**: Scalability
-- Support 10,000 concurrent users
-- Handle 100,000 members per guild
-- Process 1,000 raids/day
-- Store 1M+ item awards
+**REQ-PERF-002**: Scalability (Realistic P99 Targets)
+- Support 100 concurrent users per guild
+- Handle up to 1,000 members per guild
+- Process 50 raids/month per guild
+- Store 10,000+ item awards per guild
 
 **REQ-PERF-003**: Optimization
-- Fragment caching (Russian Doll)
-- Database query optimization
-- N+1 query prevention (Bullet gem)
-- Asset minification and compression
-- Image optimization (ImageOptim)
+- Fragment caching for DKP standings
+- Database indexing (character_id, raid_id, etc.)
+- N+1 query prevention (Bullet gem in development)
+- Asset minification (Propshaft + Tailwind)
+- Image optimization for Discord avatars
 
 ---
 
@@ -555,161 +611,164 @@ All features from EQdkpPlus will be implemented with modern equivalents:
 
 | Metric | Target | Measurement |
 |--------|--------|-------------|
-| **Test Coverage** | > 90% | SimpleCov |
-| **Page Load Time** | < 200ms | Skylight/NewRelic |
-| **API Response Time** | < 100ms | APM tools |
-| **Uptime** | > 99.9% | Uptime monitoring |
-| **Error Rate** | < 0.1% | Sentry/Rollbar |
-| **Security Score** | A+ | Brakeman, bundler-audit |
+| **Test Coverage** | > 80% | SimpleCov |
+| **Page Load Time** | < 300ms | Rails logs / APM |
+| **API Response Time** | < 200ms | Rails logs |
+| **Uptime** | > 99.5% | Uptime monitoring |
+| **Error Rate** | < 0.5% | Sentry/Rollbar |
+| **Security Score** | A | Brakeman, bundler-audit |
 
-### 7.2 Business Metrics
+### 7.2 Adoption Metrics (P99 Community)
 
 | Metric | 6 Months | 12 Months | 24 Months |
 |--------|----------|-----------|-----------|
-| **Active Guilds** | 50 | 250 | 1,000 |
-| **Monthly Active Users** | 2,000 | 10,000 | 50,000 |
-| **Migration Completions** | 25 | 100 | 500 |
-| **GitHub Stars** | 100 | 500 | 2,000 |
-| **Contributors** | 5 | 20 | 50 |
+| **Active P99 Guilds** | 5 | 15 | 30 |
+| **Monthly Active Users** | 200 | 600 | 1,200 |
+| **Migration Completions** | 3 | 10 | 25 |
+| **GitHub Stars** | 20 | 50 | 100 |
+| **Contributors** | 2 | 5 | 10 |
+
+**Note:** P99 is a niche community (~3,000 concurrent players), so targets reflect realistic adoption within this specific ecosystem.
 
 ### 7.3 User Satisfaction
 
 | Metric | Target | Method |
 |--------|--------|--------|
-| **User Satisfaction (NPS)** | > 50 | Quarterly surveys |
-| **Feature Adoption** | > 80% | Analytics |
-| **Support Ticket Resolution** | < 24hrs | Help desk |
-| **Documentation Quality** | > 4.5/5 | User feedback |
+| **Guild Leader Satisfaction** | > 4/5 | Post-migration surveys |
+| **Feature Adoption** | > 70% | Usage analytics |
+| **Discord Integration Usage** | > 90% | Analytics (primary auth) |
+| **Support Response Time** | < 48hrs | GitHub Issues / Discord |
 
 ---
 
-## 8. Project Phases
+## 8. Project Phases (8-Month Timeline)
 
-### Phase 1: Foundation (Months 1-4)
+### Phase 1: Foundation (Months 1-2)
 
 **Goals:**
-- MVP with core DKP functionality
-- Basic member management
-- Simple raid tracking
+- Rails 8 application setup
+- Discord OAuth authentication
+- Basic guild and character management
 
 **Deliverables:**
-- Rails app scaffold
-- Database schema
-- User authentication
-- Member CRUD
-- DKP pools and events
-- Raid creation
-- Item awards
-- Basic UI
+- Rails 8.x app scaffold with Hotwire + Tailwind
+- PostgreSQL database schema
+- Discord OAuth integration (OmniAuth Discord)
+- Admin panel authentication (Devise)
+- Guild model and basic CRUD
+- Character model with EQ classes/races
+- Basic UI with Tailwind CSS
 
 **Success Criteria:**
-- Can track DKP for a single guild
-- 10 pilot users testing
+- Users can log in with Discord
+- Admins can create guilds and characters
+- Database schema deployed
 
-### Phase 2: Feature Completeness (Months 5-8)
+### Phase 2: Core DKP System (Months 3-4)
 
 **Goals:**
-- Calendar and event signups
-- Content management
-- Portal system
+- Single DKP pool tracking
+- Raid management
+- Item awards
+- Point calculation
+
+**Deliverables:**
+- DKP pool configuration per guild
+- Raid event types (P99 specific: PoF, PoH, PoS, dragons, etc.)
+- Raid creation with attendance tracking
+- Item award system
+- Point calculation engine
+- DKP standings page with real-time updates (Turbo)
+- Manual adjustments with audit trail (PaperTrail)
+
+**Success Criteria:**
+- Officers can create raids and track attendance
+- Officers can award items and deduct DKP
+- Members can view their DKP balance and history
+- 1-2 pilot guilds testing system
+
+### Phase 3: Content & Polish (Months 5-6)
+
+**Goals:**
+- Announcements system
+- Dashboard/portal
+- Discord bot integration
 - Enhanced UI/UX
 
 **Deliverables:**
-- Calendar integration
-- Event signup system
-- Articles and comments
-- Portal widgets
-- Responsive design
-- Email notifications
+- Announcements with rich text (ActionText)
+- Comments on announcements
+- Guild dashboard (recent activity, standings)
+- Character dashboard (personal stats)
+- Discord bot with /dkp commands
+- Discord webhooks for raid results
+- Responsive mobile design
+- Analytics and charts (Chart.js)
 
 **Success Criteria:**
-- Feature parity with 70% of EQdkpPlus core
-- 50 active guilds
+- Guilds can post announcements and communicate
+- Discord integration working (OAuth + bot)
+- Mobile-friendly interface
+- 3-5 active pilot guilds
 
-### Phase 3: Migration & Parity (Months 9-12)
+### Phase 4: Migration & Launch (Months 7-8)
 
 **Goals:**
-- Complete feature parity
-- Migration tools
-- Plugin system
+- EQdkpPlus migration tools
+- Documentation
+- Production readiness
+- Initial launch
 
 **Deliverables:**
-- Data migration scripts
-- Plugin/extension API
-- Theme system
-- Advanced permissions
-- API documentation
-- Admin tools
+- EQdkpPlus MySQL → PostgreSQL migration script
+- Data import tool (DKP history, raids, items, characters)
+- User documentation (setup, usage, migration)
+- Admin documentation (installation, configuration)
+- Security audit (Brakeman, bundler-audit)
+- Performance optimization
+- Deployment guide (Docker, Kamal)
 
 **Success Criteria:**
-- 100% core feature parity
-- Successful migration of 100 guilds
-
-### Phase 4: Enhancement (Months 13-18)
-
-**Goals:**
-- Mobile optimization
-- Advanced integrations
-- Analytics platform
-
-**Deliverables:**
-- PWA implementation
-- Discord integration
-- Game API integrations
-- Analytics dashboard
-- Advanced reporting
-
-**Success Criteria:**
-- Mobile traffic > 40%
-- 500 active guilds
-
-### Phase 5: Scale & Ecosystem (Months 19-24)
-
-**Goals:**
-- Plugin marketplace
-- Hosting platform
-- Community growth
-
-**Deliverables:**
-- Plugin marketplace
-- Managed hosting option
-- Advanced analytics
-- Mobile apps (optional)
-- Community forums
-
-**Success Criteria:**
-- 1,000 active guilds
-- Self-sustaining community
+- Successfully migrate 2-3 guilds from EQdkpPlus
+- Documentation complete
+- Production deployment stable
+- Ready for P99 community announcement
 
 ---
 
-## 9. Migration Strategy
+## 9. Migration from EQdkpPlus
 
 ### 9.1 Data Migration
 
-**REQ-MIG-001**: Migration Tools
-- Ruby scripts to import EQdkpPlus MySQL dumps
-- Field mapping documentation
+**REQ-MIG-001**: EQdkpPlus Import Tool
+- Rails console script to import MySQL dumps
+- Import scope (P99 EverQuest guilds only):
+  - Guild configuration
+  - Characters (map to EQ classes/races)
+  - DKP history (consolidate to single pool if multi-pool)
+  - Raids and attendance
+  - Item awards
+  - Members (create placeholder users for Discord linking)
 - Data validation and cleanup
-- Rollback capability
-- Migration testing framework
+- Dry-run mode for testing
+- Detailed import log
 
 **REQ-MIG-002**: Migration Process
-1. Export EQdkpPlus database
-2. Run validation checks
-3. Import to GuildHub staging
-4. Manual review and testing
-5. Import to production
-6. Verify data integrity
-7. Archive EQdkpPlus installation
+1. Guild exports EQdkpPlus database (MySQL dump)
+2. Run validation checks on export
+3. Import to GuildHub staging environment
+4. Manual review and testing by guild officers
+5. Members link Discord accounts to imported characters
+6. Import to production
+7. Verify data integrity (DKP balances match)
+8. Archive EQdkpPlus installation
 
-### 9.2 User Training
+### 9.2 Migration Support
 
-- Video tutorials
-- Migration guide documentation
-- Side-by-side comparison guide
-- Webinar series
-- Community support forum
+- Written migration guide (step-by-step)
+- Discord support channel
+- Video walkthrough
+- Direct migration assistance for first 5 pilot guilds
 
 ---
 
@@ -719,50 +778,74 @@ All features from EQdkpPlus will be implemented with modern equivalents:
 
 | Risk | Impact | Probability | Mitigation |
 |------|--------|-------------|------------|
-| Rails learning curve | Medium | Medium | Comprehensive documentation, community support |
-| Performance at scale | High | Low | Early load testing, optimization focus |
-| Plugin system complexity | Medium | Medium | Start simple, iterate based on needs |
-| Data migration errors | High | Medium | Extensive testing, validation scripts |
+| Rails 8 learning curve | Medium | Medium | Well-documented framework, strong community |
+| Discord API changes | Medium | Low | Use official Discord.rb gem, monitor changes |
+| Data migration errors | High | Medium | Extensive testing, pilot guilds, validation scripts |
+| P99 server downtime affecting testing | Low | Low | P99 highly stable, can test with offline data |
 
-### 10.2 Business Risks
+### 10.2 Adoption Risks
 
 | Risk | Impact | Probability | Mitigation |
 |------|--------|-------------|------------|
-| Low user adoption | High | Medium | Early community engagement, pilot program |
-| Competition from alternatives | Medium | Medium | Focus on migration path, community building |
-| Volunteer burnout | High | Medium | Sustainable development pace, clear goals |
-| Funding for hosting | Medium | Low | Multiple deployment options, sponsorships |
+| Low P99 guild adoption | High | Medium | Direct outreach to P99 guilds, forums, Discord |
+| Guilds reluctant to migrate | Medium | Medium | Provide easy migration path, hands-on support |
+| Competition from spreadsheets | Medium | High | Emphasize automation, Discord integration benefits |
+| Volunteer/solo developer burnout | High | Medium | Simplified scope, realistic 8-month timeline |
+
+### 10.3 Community Risks
+
+| Risk | Impact | Probability | Mitigation |
+|------|--------|-------------|------------|
+| P99 community rejection | High | Low | Open source, transparent development, community input |
+| Lack of ongoing maintenance | Medium | Medium | Simple architecture, good documentation for handoff |
+| Hosting costs for guilds | Low | Low | Cheap to host (small DB, minimal traffic) |
 
 ---
 
 ## 11. Open Questions
 
-1. **Hosting Model**: Self-hosted only, or offer managed hosting service?
-2. **Pricing**: Free and open-source only, or freemium model with premium hosting?
-3. **Plugin Licensing**: Require open-source plugins, or allow commercial plugins?
-4. **Game Priorities**: Which games to support first? (WoW, FFXIV, ESO, GW2, etc.)
-5. **Mobile Strategy**: PWA only, or native mobile apps?
-6. **API Strategy**: REST only, or add GraphQL?
+1. **Hosting Model**: Self-hosted only? Or offer a simple shared hosting option for $5-10/month per guild?
+2. **Item Database**: Build EQ item database integration, or just use free-text item names?
+3. **Multi-Guild Support**: Can one user be in multiple P99 guilds? (Edge case: alt guild, sister guilds)
+4. **DKP Decay**: Support automatic decay rules, or keep it manual-only?
+5. **Public Standings**: Should DKP standings be publicly viewable, or login-required?
 
 ---
 
 ## 12. Appendices
 
 ### 12.1 Reference Documents
-- Original EQdkpPlus Documentation
-- EQdkpPlus ERD
-- Rails Best Practices
-- Community Survey Results
+- EQdkpPlus Source Code Analysis
+- EQdkpPlus ERD (from original documentation)
+- Rails 8.x Release Notes
+- Project 1999 Wiki (game reference)
+- P99 Community Forums
 
 ### 12.2 Glossary
 
 | Term | Definition |
 |------|------------|
+| **P99** | Project 1999 - Classic EverQuest emulator server |
 | **DKP** | Dragon Kill Points - reward system for tracking member contributions |
 | **Main/Alt** | Primary and alternate characters for the same player |
-| **APA** | Auto Point Adjustments - automated point calculation rules |
-| **PWA** | Progressive Web App - web app with native app features |
-| **Hotwire** | Rails framework for SPA-like experiences without JavaScript frameworks |
+| **PoF/PoH/PoS** | Plane of Fear/Hate/Sky - major P99 raid zones |
+| **Hotwire** | Rails framework for SPA-like experiences (Turbo + Stimulus) |
+| **Solid Queue** | Rails 8 built-in background job system (replaces Sidekiq) |
+| **Propshaft** | Rails 8 built-in asset pipeline (replaces Sprockets) |
+| **OmniAuth** | Ruby authentication library supporting OAuth providers |
+
+### 12.3 P99 EverQuest Reference
+
+**Classes (14):**
+- **Tanks**: Warrior, Paladin, Shadow Knight
+- **Healers**: Cleric, Druid, Shaman
+- **Melee DPS**: Monk, Rogue, Ranger, Bard
+- **Casters**: Wizard, Magician, Necromancer, Enchanter
+
+**Races (12):**
+- Human, Barbarian, Erudite, Wood Elf, High Elf, Dark Elf, Half Elf, Dwarf, Troll, Ogre, Halfling, Gnome
+
+**Level Cap:** 60 (classic EverQuest)
 
 ---
 
@@ -770,15 +853,16 @@ All features from EQdkpPlus will be implemented with modern equivalents:
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0 | 2025-10-19 | Planning Team | Initial PRD for Rails implementation |
+| 1.0 | 2025-10-19 | Planning Team | Initial PRD for generic Rails implementation |
+| 2.0 | 2025-10-19 | Planning Team | Updated for P99-specific focus (simplified scope) |
 
 ---
 
 **Next Steps:**
-1. ✅ Review and approve PRD
-2. ⬜ Create technical architecture document
-3. ⬜ Design database schema
-4. ⬜ Create wireframes and mockups
-5. ⬜ Set up development environment
-6. ⬜ Begin Sprint 1 development
+1. ✅ Review and approve PRD (v2.0 - P99 focused)
+2. ⬜ Update architecture document for simplified scope
+3. ⬜ Update migration strategy for P99-only migration
+4. ⬜ Update implementation roadmap (8-month timeline)
+5. ⬜ Design database schema (single DKP pool)
+6. ⬜ Set up Rails 8 development environment
 

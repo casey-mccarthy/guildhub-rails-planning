@@ -1,34 +1,35 @@
-# GuildHub - Modern Guild Management Platform
-## Rails 8.x Implementation Plan for EQdkpPlus Successor
+# GuildHub - Project 1999 EverQuest DKP System
+## Rails 8.x Implementation for P99 Guilds
 
-> **🎯 Mission:** Build a modern, actively maintained successor to EQdkpPlus using Rails 8.x
+> **🎯 Mission:** Build a modern, focused DKP tracking system for Project 1999 EverQuest guilds migrating from EQdkpPlus
 
 [![Rails](https://img.shields.io/badge/Rails-8.x-red.svg)](https://rubyonrails.org/)
 [![Ruby](https://img.shields.io/badge/Ruby-3.3+-red.svg)](https://www.ruby-lang.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-blue.svg)](https://www.postgresql.org/)
 [![License](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Project 1999](https://img.shields.io/badge/Game-Project%201999-green.svg)](https://www.project1999.com/)
 
 ---
 
 ## 📖 About This Repository
 
-This repository contains **comprehensive planning documentation** for GuildHub, a modern Ruby on Rails implementation of the EQdkpPlus guild management system.
+This repository contains **comprehensive planning documentation** for GuildHub, a **simplified, P99-focused** DKP tracking system built with Rails 8.x.
 
-### Why GuildHub?
+### Why GuildHub for P99?
 
-**EQdkpPlus has been archived** and is no longer actively maintained. However, thousands of MMORPG guilds still rely on it daily for:
-- DKP (Dragon Kill Points) tracking
-- Raid scheduling and attendance
-- Loot distribution
-- Guild rosters and character management
-- Community engagement
+**EQdkpPlus has been archived** and is no longer maintained, but many Project 1999 guilds still use it for DKP tracking. However, EQdkpPlus is:
+- ❌ Built for multi-game support (unnecessary complexity)
+- ❌ Has calendar/event signups (P99 guilds use Discord)
+- ❌ Outdated PHP technology stack
+- ❌ No active development or security updates
 
-**GuildHub aims to:**
-- ✅ Provide 100% feature parity with EQdkpPlus core
-- ✅ Modernize the technology stack (Rails 8.x, Hotwire, Tailwind)
-- ✅ Enable seamless data migration from EQdkpPlus
-- ✅ Support active development and community growth
-- ✅ Add modern features (real-time updates, mobile, API-first, etc.)
+**GuildHub provides:**
+- ✅ **P99-Specific**: EverQuest classes, races, classic zones
+- ✅ **Simplified**: Single DKP pool, no calendar (Discord for raids)
+- ✅ **Discord-First**: OAuth login + optional Discord bot integration
+- ✅ **Modern Stack**: Rails 8.x, Hotwire, Tailwind CSS
+- ✅ **Easy Migration**: Import tool from EQdkpPlus
+- ✅ **Open Source**: Community-driven development
 
 ---
 
@@ -224,15 +225,15 @@ gem 'ice_cube', '~> 0.16'       # Recurring events
 - ⬜ Begin Sprint 1 (Foundation)
 - ⬜ Recruit beta testing guilds
 
-### Timeline
+### Timeline (Simplified for P99)
 
-| Phase | Duration | Status |
-|-------|----------|--------|
-| **Phase 0: Planning** | Oct 2025 | ✅ Complete |
-| **Phase 1: Foundation** | Nov-Jan 2026 | 🔜 Next |
-| **Phase 2: Core Features** | Feb-May 2026 | ⏳ Planned |
-| **Phase 3: Advanced** | Jun-Sep 2026 | ⏳ Planned |
-| **Launch** | September 2026 | 🎯 Target |
+| Phase | Duration | Status | Focus |
+|-------|----------|--------|-------|
+| **Phase 0: Planning** | Oct 2025 | ✅ Complete | Documentation & design |
+| **Phase 1: Foundation** | Nov-Dec 2025 | 🔜 Next | Rails 8 + Discord OAuth |
+| **Phase 2: Core DKP** | Jan-Feb 2026 | ⏳ Planned | Raids, items, standings |
+| **Phase 3: Polish** | Mar-Apr 2026 | ⏳ Planned | Discord bot, analytics |
+| **Phase 4: Launch** | May-Jun 2026 | 🎯 Target | Migration + pilot guilds |
 
 ---
 
@@ -310,29 +311,27 @@ We welcome contributions! Here's how you can help:
 
 ---
 
-## 📊 Feature Comparison
+## 📊 Feature Comparison (P99-Focused)
 
 | Feature | EQdkpPlus (PHP) | GuildHub (Rails 8) | Status |
 |---------|-----------------|-------------------|--------|
-| **Core DKP System** | ✅ | ✅ | Planned |
-| **Multiple DKP Pools** | ✅ | ✅ | Planned |
-| **Raid Tracking** | ✅ | ✅ | Planned |
-| **Item Awards** | ✅ | ✅ | Planned |
-| **Character Management** | ✅ | ✅ | Planned |
-| **Calendar & Events** | ✅ | ✅ | Planned |
-| **Event Signups** | ✅ | ✅ | Planned |
-| **Articles/News** | ✅ | ✅ | Planned |
-| **Comments** | ✅ | ✅ | Planned |
-| **Portal System** | ✅ | ✅ | Planned |
-| **Plugin System** | ✅ | ✅ (Engines) | Planned |
-| **Themes** | ✅ | ✅ (Tailwind) | Planned |
-| **Multi-language** | ✅ | ✅ (i18n) | Planned |
-| **Real-time Updates** | ❌ | ✅ (ActionCable) | Enhancement |
-| **Mobile Optimized** | ❌ | ✅ (PWA) | Enhancement |
-| **RESTful API** | Limited | ✅ (Full API) | Enhancement |
-| **Discord Integration** | ❌ | ✅ | Enhancement |
-| **Game API Integration** | Limited | ✅ | Enhancement |
-| **Advanced Analytics** | ❌ | ✅ | Enhancement |
+| **Core DKP System** | ✅ Multi-pool | ✅ Single pool (simplified) | Planned |
+| **Raid Tracking** | ✅ | ✅ P99-specific raids | Planned |
+| **Item Awards** | ✅ | ✅ EQ item tracking | Planned |
+| **Character Management** | ✅ Generic | ✅ EQ classes/races | Planned |
+| **DKP Standings** | ✅ | ✅ Real-time (Turbo) | Planned |
+| **Announcements** | ✅ | ✅ Simple posts | Planned |
+| **Comments** | ✅ | ✅ On announcements | Planned |
+| **Discord OAuth** | ❌ | ✅ Primary auth | Enhancement |
+| **Discord Bot** | ❌ | ✅ /dkp commands | Enhancement |
+| **Mobile Responsive** | ❌ | ✅ Tailwind CSS | Enhancement |
+| **Real-time Updates** | ❌ | ✅ Hotwire/Turbo | Enhancement |
+| **Simple API** | Limited | ✅ JSON API | Enhancement |
+| **EQdkpPlus Import** | N/A | ✅ Migration tool | Enhancement |
+| **Multiple Games** | ✅ | ❌ P99 only | Removed |
+| **Calendar/Signups** | ✅ | ❌ Use Discord | Removed |
+| **Plugin System** | ✅ | ❌ Core only | Removed |
+| **Theme System** | ✅ | ❌ Tailwind only | Removed |
 
 ---
 
@@ -359,28 +358,30 @@ Security is a top priority:
 
 ---
 
-## 📈 Success Metrics
+## 📈 Success Metrics (P99 Community)
 
 ### Technical Metrics
 
 | Metric | Target |
 |--------|--------|
-| Test Coverage | > 90% |
-| Page Load Time | < 200ms |
-| API Response Time | < 100ms |
-| Uptime | > 99.9% |
-| Error Rate | < 0.1% |
-| Security Score | A+ (Mozilla Observatory) |
+| Test Coverage | > 80% |
+| Page Load Time | < 300ms |
+| API Response Time | < 200ms |
+| Uptime | > 99.5% |
+| Error Rate | < 0.5% |
+| Security Score | A (Brakeman) |
 
-### Business Metrics (12 months post-launch)
+### Adoption Metrics (12 months post-launch)
 
-| Metric | Target |
-|--------|--------|
-| Active Guilds | 250+ |
-| Monthly Active Users | 10,000+ |
-| Migrations from EQdkpPlus | 100+ |
-| GitHub Stars | 500+ |
-| Community Contributors | 20+ |
+| Metric | Target | Notes |
+|--------|--------|-------|
+| Active P99 Guilds | 15-30 | Realistic for niche community |
+| Monthly Active Users | 600-1,200 | ~40-80 members/guild avg |
+| Migrations from EQdkpPlus | 10-25 | P99 guilds still using EQDKP |
+| GitHub Stars | 50-100 | Small but engaged community |
+| Contributors | 2-5 | Solo or small team |
+
+**Context:** Project 1999 has ~3,000 concurrent players and ~50-100 active raiding guilds, making this a focused niche market.
 
 ---
 
@@ -428,23 +429,23 @@ This protects the community-driven nature of the project while allowing commerci
 
 ---
 
-## 🗺️ Roadmap
+## 🗺️ Roadmap (P99-Focused, Simplified)
 
 ### 2025
-- **Q4**: Planning, team assembly, Rails 8 skeleton
+- **Q4 (Oct-Dec)**: Planning docs complete, Rails 8 foundation, Discord OAuth
 
 ### 2026
-- **Q1**: Foundation and MVP
-- **Q2**: Core features and migration tools
-- **Q3**: Advanced features and beta testing
-- **Q4**: Public launch and community growth
+- **Q1 (Jan-Mar)**: Core DKP system (raids, items, standings)
+- **Q2 (Apr-Jun)**: Polish, Discord bot, migration tools, pilot guilds (2-3)
+- **Q3 (Jul-Sep)**: Community launch, support, iteration
+- **Q4**: Stable maintenance, bug fixes
 
-### 2027+
-- Plugin marketplace
-- Mobile apps (native iOS/Android)
-- Advanced analytics platform
-- Multi-tenant SaaS offering
-- Expand to other game genres
+### Future Considerations (Post-1.0)
+- Multi-guild support (sister guilds, alt guilds)
+- Optional calendar/signup (if requested by community)
+- EQ item database integration
+- Advanced analytics
+- Self-hosted vs. managed hosting options
 
 ---
 
@@ -478,5 +479,7 @@ If you believe in this project:
 ---
 
 **Last Updated:** October 19, 2025
-**Status:** Planning Phase
-**Next Milestone:** Foundation (M1) - November 2025
+**Version:** 2.0 (P99-Focused)
+**Status:** Planning Phase (Complete)
+**Next Milestone:** Foundation (M1) - December 2025
+**Target Game:** Project 1999 EverQuest (Classic)

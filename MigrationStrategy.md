@@ -1,9 +1,10 @@
 # Migration Strategy
-## EQdkpPlus (PHP) → GuildHub (Rails)
+## EQdkpPlus (PHP) → GuildHub (Rails 8) for Project 1999 Guilds
 
-**Document Version:** 1.0
+**Document Version:** 2.0 (P99-Focused)
 **Date:** October 19, 2025
 **Status:** Planning Phase
+**Target:** P99 EverQuest guilds migrating from EQdkpPlus
 
 ---
 
@@ -11,10 +12,9 @@
 1. [Overview](#overview)
 2. [Migration Approach](#migration-approach)
 3. [Data Migration](#data-migration)
-4. [Code Migration Strategy](#code-migration-strategy)
-5. [User Migration](#user-migration)
-6. [Risk Mitigation](#risk-mitigation)
-7. [Testing Strategy](#testing-strategy)
+4. [User Migration (Discord Linking)](#user-migration-discord-linking)
+5. [Risk Mitigation](#risk-mitigation)
+6. [Testing Strategy](#testing-strategy)
 
 ---
 
@@ -22,128 +22,127 @@
 
 ### 1.1 Migration Scope
 
-This document outlines the strategy for migrating existing EQdkpPlus installations to GuildHub (Rails version).
+This document outlines the strategy for migrating Project 1999 guilds from EQdkpPlus to GuildHub.
 
 **Migration Components:**
-- ✅ **Database**: MySQL → PostgreSQL (or MySQL 8+ support)
-- ✅ **Application Logic**: PHP → Ruby/Rails
-- ✅ **Templates**: Custom PHP templates → ERB/Haml + ViewComponents
-- ✅ **Assets**: Manual assets → Rails asset pipeline (esbuild)
-- ✅ **File Uploads**: Local files → ActiveStorage (S3/local)
-- ✅ **Cron Jobs**: PHP cron → Whenever gem + Sidekiq
-- ✅ **Plugins**: PHP plugins → Rails Engines/Gems
+- ✅ **Database**: MySQL (EQdkpPlus) → PostgreSQL 16+ (GuildHub)
+- ✅ **DKP Data**: Multi-pool consolidation → Single DKP pool
+- ✅ **Characters**: Generic game data → EverQuest-specific (classes/races)
+- ✅ **Raids**: Event tracking with attendance
+- ✅ **Items**: Loot awards and DKP costs
+- ✅ **Users**: Traditional accounts → Discord OAuth linking
+- ⬜ **Plugins**: Not supported (core DKP features only)
+- ⬜ **Themes**: Not supported (Tailwind CSS styling)
+- ⬜ **Calendar**: Not migrated (not supported)
 
 ### 1.2 Goals
 
-1. **Zero Data Loss**: 100% data migration accuracy
-2. **Minimal Downtime**: < 4 hours for production cutover
-3. **User Experience**: Familiar interface for existing users
-4. **Reversibility**: Ability to rollback if needed
-5. **Documentation**: Comprehensive migration guides
+1. **Data Integrity**: 100% DKP history preservation
+2. **Minimal Disruption**: Simple 2-hour migration window
+3. **Discord Integration**: Easy Discord account linking
+4. **Validation**: DKP balance verification
+5. **Documentation**: Step-by-step migration guide
 
 ---
 
 ## 2. Migration Approach
 
-### 2.1 Migration Phases
+### 2.1 Simplified Migration Phases (P99 Guilds)
 
 ```mermaid
 graph LR
-    A[Phase 1<br/>Analysis] --> B[Phase 2<br/>Preparation]
-    B --> C[Phase 3<br/>Data Export]
-    C --> D[Phase 4<br/>Import & Transform]
-    D --> E[Phase 5<br/>Validation]
-    E --> F[Phase 6<br/>Cutover]
-    F --> G[Phase 7<br/>Post-Migration Support]
+    A[Phase 1<br/>Preparation] --> B[Phase 2<br/>Export Data]
+    B --> C[Phase 3<br/>Import & Validate]
+    C --> D[Phase 4<br/>Discord Linking]
+    D --> E[Phase 5<br/>Go Live]
 ```
 
-#### Phase 1: Analysis (Week 1)
-- Inventory current EQdkpPlus installation
-- Document custom configurations
-- Identify installed plugins
-- Assess data volume
-- Plan migration timeline
+#### Phase 1: Preparation (1-2 days)
+- Create GuildHub guild account
+- Configure DKP settings (single pool name, rules)
+- Create seed data (P99 raid types: PoF, PoH, etc.)
+- Review EQdkpPlus data for quality issues
+- Download EQdkpPlus MySQL database dump
 
-#### Phase 2: Preparation (Week 2)
-- Set up GuildHub staging environment
-- Configure domains and SSL
-- Import themes/styling preferences
-- Set up user accounts in GuildHub
-- Test migration scripts on sample data
+#### Phase 2: Data Export (1 hour)
+- Export EQdkpPlus MySQL database
+- Verify export completeness
+- Note DKP pool configuration (if multi-pool, choose primary)
+- Document any custom event types
 
-#### Phase 3: Data Export (Week 3)
-- Create full database backup
-- Export file uploads (images, attachments)
-- Document custom configurations
-- Export plugin data
-- Create migration manifest
+#### Phase 3: Import & Validate (1-2 hours)
+- Run GuildHub import script (lib/importers/eqdkp_importer.rb)
+- Script auto-consolidates multi-pools to single pool
+- Map EQdkpPlus classes/races to EQ standard values
+- Verify character import (names, classes, races, levels)
+- Verify DKP balances match EQdkpPlus
+- Verify raid history import
+- Verify item award history
 
-#### Phase 4: Import & Transform (Week 4)
-- Run migration scripts
-- Transform data to Rails schema
-- Import file uploads to ActiveStorage
-- Map user permissions
-- Import custom configurations
+#### Phase 4: Discord Linking (1-2 days)
+- Guild members log in with Discord OAuth
+- Members link their Discord account to imported characters
+- Officers verify character ownership
+- Primary character designation
 
-#### Phase 5: Validation (Week 5)
-- Verify data integrity
-- Test critical workflows
-- User acceptance testing
-- Performance testing
-- Security audit
-
-#### Phase 6: Cutover (Week 6)
-- Final data synchronization
-- DNS cutover
-- Go-live
+#### Phase 5: Go Live (1 hour)
+- Final validation of DKP standings
+- Announce migration complete to guild
+- Archive EQdkpPlus installation (read-only)
+- Begin using GuildHub for new raids
 - Monitor for issues
-- EQdkpPlus read-only mode
 
-#### Phase 7: Post-Migration Support (Weeks 7-10)
-- User support
-- Bug fixes
-- Performance tuning
-- Training sessions
-- Archive EQdkpPlus installation
-
-### 2.2 Migration Tools
+### 2.2 Migration Tool (Rails Console Script)
 
 ```ruby
-# Ruby-based migration tool structure
+# lib/importers/eqdkp_importer.rb
+# Usage: rails runner lib/importers/eqdkp_importer.rb /path/to/eqdkp_dump.sql
 
-module EqdkpMigrator
-  class Base
-    # Core migration orchestration
+class EqdkpImporter
+  def initialize(guild_id, mysql_dump_path)
+    @guild = Guild.find(guild_id)
+    @mysql_dump = mysql_dump_path
+    @stats = {
+      characters: 0,
+      raids: 0,
+      items: 0,
+      errors: []
+    }
   end
 
-  class Exporter
-    # Export from EQdkpPlus MySQL
-    def export_users
-    def export_members
-    def export_raids
-    def export_items
-    def export_articles
+  def import!
+    ActiveRecord::Base.transaction do
+      load_mysql_dump
+      import_characters
+      import_event_types
+      import_raids
+      import_raid_attendance
+      import_item_awards
+      import_adjustments
+      validate_dkp_balances
+      print_summary
+    end
+  rescue => e
+    log_error("Import failed: #{e.message}")
+    raise ActiveRecord::Rollback
   end
 
-  class Transformer
-    # Transform PHP data structures to Rails
-    def transform_serialized_data
-    def transform_timestamps
-    def transform_file_paths
+  private
+
+  def import_characters
+    # Map EQdkpPlus characters to GuildHub
+    # Handle class/race mapping
+    # Consolidate multi-pool data to single pool
   end
 
-  class Importer
-    # Import to GuildHub
-    def import_users
-    def import_members
-    def import_raids
+  def consolidate_dkp_pools
+    # If EQdkpPlus has multiple pools, sum them
+    # Or let guild choose primary pool to import
   end
 
-  class Validator
-    # Validate migration accuracy
-    def validate_counts
-    def validate_relationships
-    def validate_data_integrity
+  def validate_dkp_balances
+    # Compare EQdkpPlus balances to GuildHub calculated balances
+    # Raise error if mismatch
   end
 end
 ```

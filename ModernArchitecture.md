@@ -1,10 +1,11 @@
 # Modern Architecture Plan
-## GuildHub - Rails 8.x Implementation
+## GuildHub - Rails 8.x Implementation for Project 1999 EverQuest
 
-**Version:** 1.0
+**Version:** 2.0 (P99-Focused)
 **Date:** October 19, 2025
 **Target Rails Version:** 8.0+
 **Target Ruby Version:** 3.3+
+**Target Game:** Project 1999 EverQuest (Classic)
 
 ---
 
@@ -26,74 +27,64 @@
 
 ### 1.1 Architectural Style
 
-**GuildHub follows a modern Rails 8.x architecture with:**
+**GuildHub follows a modern Rails 8.x architecture optimized for P99 guilds:**
 
 ```mermaid
 graph TB
     subgraph "Client Layer"
-        Browser[Web Browser]
-        Mobile[Mobile Apps]
-        API_Clients[External Clients]
-    end
-
-    subgraph "Edge Layer"
-        CDN[CloudFlare CDN]
-        LB[Load Balancer]
+        Browser[Web Browser<br/>Desktop & Mobile]
+        DiscordBot[Discord Bot<br/>Optional]
     end
 
     subgraph "Application Layer"
         Rails[Rails 8.x App<br/>Puma Servers]
-        Sidekiq[Sidekiq Workers]
-        Cable[ActionCable Server]
+        SolidQueue[Solid Queue Workers<br/>Rails 8 Built-in]
+        Cable[ActionCable Server<br/>Real-time Updates]
     end
 
     subgraph "Data Layer"
-        Postgres[(PostgreSQL)]
-        Redis[(Redis)]
-        S3[S3 Storage]
+        Postgres[(PostgreSQL 16+)]
+        Redis[(Redis 7+<br/>Cache & Realtime)]
+        S3[S3 Storage<br/>Avatars/Images]
     end
 
     subgraph "External Services"
-        Discord[Discord API]
-        Games[Game APIs]
-        Email[Email Service]
+        Discord[Discord API<br/>OAuth & Webhooks]
+        Email[Email Service<br/>Optional Notifications]
     end
 
-    Browser --> CDN
-    Mobile --> LB
-    API_Clients --> LB
-    CDN --> LB
-    LB --> Rails
-    LB --> Cable
+    Browser --> Rails
+    DiscordBot --> Rails
+    Browser --> Cable
 
     Rails --> Postgres
     Rails --> Redis
     Rails --> S3
-    Rails --> Sidekiq
+    Rails --> SolidQueue
 
-    Sidekiq --> Postgres
-    Sidekiq --> Redis
-    Sidekiq --> Discord
-    Sidekiq --> Games
-    Sidekiq --> Email
+    SolidQueue --> Postgres
+    SolidQueue --> Redis
+    SolidQueue --> Discord
+    SolidQueue --> Email
 
     Cable --> Redis
 
     style Rails fill:#CC0000
     style Postgres fill:#336791
     style Redis fill:#DC382D
+    style Discord fill:#5865F2
 ```
 
-### 1.2 Architectural Principles
+### 1.2 Architectural Principles (Simplified for P99)
 
-1. **Convention over Configuration**: Leverage Rails defaults
+1. **Convention over Configuration**: Leverage Rails 8 defaults (Solid Queue, Propshaft)
 2. **RESTful Design**: Resource-oriented architecture
-3. **Service Objects**: Extract complex business logic
-4. **Form Objects**: Encapsulate form handling
+3. **Service Objects**: Extract complex business logic (DKP calculations, imports)
+4. **Form Objects**: Encapsulate form handling (raid creation, item awards)
 5. **View Components**: Reusable, testable view logic
-6. **API-First**: Full API support from day one
-7. **Background Processing**: Async for heavy operations
-8. **Real-Time**: ActionCable for live updates
+6. **Simple API**: Lightweight API for Discord bot integration
+7. **Background Processing**: Solid Queue for imports and Discord notifications
+8. **Real-Time Updates**: Turbo Streams for live DKP standings
 
 ---
 
@@ -104,83 +95,96 @@ graph TB
 ```
 guildhub/
 ├── app/
-│   ├── assets/              # CSS, images, fonts
-│   ├── channels/            # ActionCable channels
-│   ├── components/          # ViewComponents
+│   ├── assets/              # CSS, images, fonts (Propshaft)
+│   ├── channels/            # ActionCable channels (real-time updates)
+│   ├── components/          # ViewComponents (reusable UI)
 │   ├── controllers/
-│   │   ├── api/             # API controllers
+│   │   ├── api/             # Simple API controllers
 │   │   │   └── v1/
-│   │   ├── admin/           # Admin namespace
+│   │   ├── admin/           # Admin panel namespace
 │   │   └── concerns/        # Controller mixins
-│   ├── forms/               # Form objects
+│   ├── forms/               # Form objects (raid creation, item awards)
 │   ├── helpers/             # View helpers
-│   ├── javascript/          # Stimulus controllers, etc.
-│   ├── jobs/                # Sidekiq jobs
-│   ├── mailers/             # Email templates
+│   ├── javascript/          # Stimulus controllers
+│   ├── jobs/                # Solid Queue background jobs
+│   ├── mailers/             # Email templates (optional)
 │   ├── models/
-│   │   └── concerns/        # Model mixins
-│   ├── policies/            # Pundit policies
-│   ├── queries/             # Query objects
-│   ├── serializers/         # JSON serializers
-│   ├── services/            # Service objects
-│   ├── uploaders/           # File upload logic
+│   │   └── concerns/        # Model mixins (DKP calculations)
+│   ├── policies/            # Pundit authorization policies
+│   ├── queries/             # Query objects (standings, reports)
+│   ├── serializers/         # JSON serializers (API responses)
+│   ├── services/            # Service objects (DKP logic, imports)
 │   ├── validators/          # Custom validators
 │   └── views/
-│       ├── api/             # JSON views (Jbuilder)
-│       ├── admin/
+│       ├── api/             # JSON views (simple API)
+│       ├── admin/           # Admin panel views
 │       ├── layouts/
 │       └── shared/
-├── bin/                     # Executables
+├── bin/                     # Executables (rails, setup, dev)
 ├── config/
 │   ├── environments/        # Environment configs
-│   ├── initializers/        # Gem configurations
-│   ├── locales/             # I18n translations
+│   ├── initializers/        # Gem configurations (Discord, Devise)
+│   ├── locales/             # I18n translations (optional)
 │   └── routes.rb            # Routing
 ├── db/
 │   ├── migrate/             # Migrations
-│   ├── seeds/               # Seed data
+│   ├── seeds/               # Seed data (EQ classes, races, raid types)
 │   └── schema.rb            # Schema definition
-├── engines/                 # Rails Engines (plugins)
-│   └── dkp_calculator/      # Example engine
 ├── lib/
-│   ├── tasks/               # Rake tasks
-│   └── generators/          # Custom generators
+│   ├── tasks/               # Rake tasks (EQdkpPlus import)
+│   └── importers/           # EQdkpPlus migration scripts
 ├── public/                  # Static files
 ├── spec/                    # RSpec tests
 │   ├── factories/           # FactoryBot factories
 │   ├── models/
-│   ├── requests/            # Request specs
-│   ├── services/
-│   ├── system/              # System tests
+│   ├── requests/            # Request specs (API)
+│   ├── services/            # Service specs (DKP logic)
+│   ├── system/              # System tests (Capybara)
 │   └── support/             # Test helpers
 ├── storage/                 # ActiveStorage files (dev)
 └── tmp/                     # Temporary files
 ```
 
-### 2.2 Engine-Based Architecture
+### 2.2 Service-Based Organization
+
+**P99-specific service objects:**
 
 ```ruby
-# engines/dkp_calculator/lib/dkp_calculator/engine.rb
-
-module DkpCalculator
-  class Engine < ::Rails::Engine
-    isolate_namespace DkpCalculator
-
-    config.generators do |g|
-      g.test_framework :rspec
-      g.fixture_replacement :factory_bot
+# app/services/dkp/calculator_service.rb
+module Dkp
+  class CalculatorService
+    def initialize(character)
+      @character = character
     end
 
-    initializer "dkp_calculator.assets" do |app|
-      app.config.assets.paths << root.join("app/assets")
+    def current_balance
+      starting_balance +
+        earned_points -
+        spent_points +
+        manual_adjustments -
+        decay_amount
+    end
+
+    private
+
+    def earned_points
+      @character.raid_attendances.sum(:points_earned)
+    end
+
+    def spent_points
+      @character.item_awards.sum(:points_cost)
+    end
+
+    def manual_adjustments
+      @character.dkp_adjustments.sum(:points)
+    end
+
+    def decay_amount
+      # Optional decay calculation based on guild config
+      return 0 unless guild.dkp_decay_enabled?
+      # ... decay logic
     end
   end
-end
-
-# Usage in main app
-# config/routes.rb
-Rails.application.routes.draw do
-  mount DkpCalculator::Engine, at: "/dkp"
 end
 ```
 
@@ -749,115 +753,87 @@ end
 ### 6.1 Core Schema
 
 ```ruby
-# db/schema.rb (simplified for illustration)
+# db/schema.rb (P99-focused, simplified)
 
-ActiveRecord::Schema[7.1].define(version: 2025_10_19_000000) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_19_000000) do
   enable_extension "plpgsql"
-  enable_extension "uuid-ossp"
+  enable_extension "pg_trgm"  # For fuzzy search
 
+  # Users (Discord OAuth primary)
   create_table "users", force: :cascade do |t|
-    t.string "email", null: false
-    t.string "encrypted_password", null: false
-    t.string "username", null: false
-    t.string "time_zone", default: "UTC"
-    t.string "locale", default: "en"
-    t.jsonb "preferences", default: {}
-    t.datetime "confirmed_at"
-    t.datetime "current_sign_in_at"
+    t.string "discord_id", null: false  # Primary auth via Discord
+    t.string "discord_username"
+    t.string "discord_avatar_url"
+    t.string "email"  # Optional, from Discord
+    t.string "encrypted_password"  # Only for admin panel users
+    t.boolean "admin", default: false
     t.datetime "last_sign_in_at"
-    t.inet "current_sign_in_ip"
     t.inet "last_sign_in_ip"
-    t.integer "sign_in_count", default: 0
     t.timestamps
 
-    t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["username"], name: "index_users_on_username", unique: true
-    t.index ["preferences"], name: "index_users_on_preferences", using: :gin
+    t.index ["discord_id"], name: "index_users_on_discord_id", unique: true
+    t.index ["email"], name: "index_users_on_email"
   end
 
+  # Guilds (P99 specific)
   create_table "guilds", force: :cascade do |t|
     t.string "name", null: false
     t.string "slug", null: false
-    t.string "game_type"
-    t.string "server"
-    t.string "region"
-    t.jsonb "settings", default: {}
+    t.string "p99_server"  # "Blue" or "Green"
+    t.jsonb "dkp_config", default: {}  # Single pool config per guild
+    # dkp_config = {
+    #   pool_name: "Main Raid DKP",
+    #   starting_balance: 0,
+    #   allow_decimals: false,
+    #   decay_enabled: false,
+    #   decay_percent: 0,
+    #   point_cap: nil
+    # }
+    t.string "discord_webhook_url"  # For posting raid results
     t.timestamps
 
     t.index ["slug"], name: "index_guilds_on_slug", unique: true
   end
 
+  # Characters (EverQuest specific)
   create_table "characters", force: :cascade do |t|
     t.bigint "guild_id", null: false
-    t.bigint "rank_id"
-    t.bigint "main_character_id"
+    t.bigint "user_id"  # Nullable until Discord link
+    t.bigint "main_character_id"  # Self-referential for alts
     t.string "name", null: false
-    t.string "character_class"
-    t.string "race"
-    t.integer "level"
-    t.integer "status", default: 0  # enum
-    t.jsonb "profile_data", default: {}
+    t.string "eq_class", null: false  # 14 EQ classes
+    t.string "eq_race", null: false   # 12 EQ races
+    t.integer "level", default: 1
+    t.integer "rank", default: 0  # enum: guild_leader, officer, member, recruit
+    t.integer "status", default: 0  # enum: active, inactive, deleted
     t.text "notes"
     t.timestamps
 
     t.index ["guild_id"], name: "index_characters_on_guild_id"
-    t.index ["rank_id"], name: "index_characters_on_rank_id"
+    t.index ["user_id"], name: "index_characters_on_user_id"
     t.index ["main_character_id"], name: "index_characters_on_main_character_id"
-    t.index ["profile_data"], name: "index_characters_on_profile_data", using: :gin
+    t.index ["guild_id", "name"], name: "index_characters_on_guild_id_and_name", unique: true
   end
 
-  create_table "character_users", force: :cascade do |t|
-    t.bigint "character_id", null: false
-    t.bigint "user_id", null: false
-    t.boolean "primary", default: false
-    t.timestamps
-
-    t.index ["character_id"], name: "index_character_users_on_character_id"
-    t.index ["user_id"], name: "index_character_users_on_user_id"
-    t.index ["character_id", "user_id"], name: "index_character_users_on_character_id_and_user_id", unique: true
-  end
-
-  create_table "ranks", force: :cascade do |t|
-    t.bigint "guild_id", null: false
-    t.string "name", null: false
-    t.string "color"
-    t.string "icon"
-    t.integer "position", default: 0
-    t.boolean "is_default", default: false
-    t.timestamps
-
-    t.index ["guild_id"], name: "index_ranks_on_guild_id"
-  end
-
-  create_table "dkp_pools", force: :cascade do |t|
-    t.bigint "guild_id", null: false
-    t.string "name", null: false
-    t.text "description"
-    t.integer "position", default: 0
-    t.jsonb "settings", default: {}
-    t.timestamps
-
-    t.index ["guild_id"], name: "index_dkp_pools_on_guild_id"
-  end
-
+  # Event Types (Raid types for P99)
   create_table "event_types", force: :cascade do |t|
     t.bigint "guild_id", null: false
-    t.string "name", null: false
-    t.decimal "default_value", precision: 10, scale: 2
-    t.string "icon"
+    t.string "name", null: false  # PoF, PoH, Nagafen, etc.
+    t.decimal "default_points", precision: 10, scale: 2
+    t.string "icon_url"
     t.timestamps
 
     t.index ["guild_id"], name: "index_event_types_on_guild_id"
   end
 
+  # Raids
   create_table "raids", force: :cascade do |t|
     t.bigint "guild_id", null: false
     t.bigint "event_type_id", null: false
-    t.bigint "creator_id", null: false
+    t.bigint "created_by_user_id", null: false
     t.datetime "raid_date", null: false
-    t.decimal "point_value", precision: 10, scale: 2
-    t.text "notes"
-    t.jsonb "additional_data", default: {}
+    t.decimal "points_awarded", precision: 10, scale: 2
+    t.text "notes"  # ActionText for rich notes
     t.timestamps
 
     t.index ["guild_id"], name: "index_raids_on_guild_id"
@@ -865,42 +841,76 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_19_000000) do
     t.index ["raid_date"], name: "index_raids_on_raid_date"
   end
 
-  create_table "raid_attendees", force: :cascade do |t|
+  # Raid Attendance
+  create_table "raid_attendances", force: :cascade do |t|
     t.bigint "raid_id", null: false
     t.bigint "character_id", null: false
-    t.string "role"
+    t.decimal "points_earned", precision: 10, scale: 2  # Denormalized for history
+    t.string "attendance_status", default: "present"  # present, late, left_early
     t.timestamps
 
-    t.index ["raid_id"], name: "index_raid_attendees_on_raid_id"
-    t.index ["character_id"], name: "index_raid_attendees_on_character_id"
+    t.index ["raid_id"], name: "index_raid_attendances_on_raid_id"
+    t.index ["character_id"], name: "index_raid_attendances_on_character_id"
+    t.index ["raid_id", "character_id"], name: "index_raid_attendances_unique", unique: true
   end
 
-  create_table "items", force: :cascade do |t|
+  # Item Awards (Loot)
+  create_table "item_awards", force: :cascade do |t|
     t.bigint "raid_id", null: false
     t.bigint "character_id", null: false
-    t.string "name", null: false
-    t.string "game_item_id"
-    t.decimal "cost", precision: 10, scale: 2
+    t.string "item_name", null: false
+    t.string "eq_item_id"  # Optional EQ item database ID
+    t.decimal "points_cost", precision: 10, scale: 2
+    t.text "notes"
     t.timestamps
 
-    t.index ["raid_id"], name: "index_items_on_raid_id"
-    t.index ["character_id"], name: "index_items_on_character_id"
+    t.index ["raid_id"], name: "index_item_awards_on_raid_id"
+    t.index ["character_id"], name: "index_item_awards_on_character_id"
   end
 
-  create_table "point_transactions", force: :cascade do |t|
+  # DKP Adjustments (Manual point changes)
+  create_table "dkp_adjustments", force: :cascade do |t|
+    t.bigint "guild_id", null: false
     t.bigint "character_id", null: false
-    t.bigint "dkp_pool_id", null: false
-    t.string "transaction_type"  # earned, spent, adjustment
-    t.decimal "value", precision: 10, scale: 2
-    t.string "reason"
-    t.references "transactionable", polymorphic: true
+    t.bigint "adjusted_by_user_id", null: false
+    t.decimal "points", precision: 10, scale: 2  # Can be positive or negative
+    t.string "reason", null: false
     t.timestamps
 
-    t.index ["character_id"], name: "index_point_transactions_on_character_id"
-    t.index ["dkp_pool_id"], name: "index_point_transactions_on_dkp_pool_id"
+    t.index ["guild_id"], name: "index_dkp_adjustments_on_guild_id"
+    t.index ["character_id"], name: "index_dkp_adjustments_on_character_id"
   end
 
-  # ... more tables
+  # Announcements (Guild news/posts)
+  create_table "announcements", force: :cascade do |t|
+    t.bigint "guild_id", null: false
+    t.bigint "author_id", null: false
+    t.string "title", null: false
+    t.text "body"  # ActionText
+    t.string "category", default: "general"  # news, raid, loot, general
+    t.boolean "pinned", default: false
+    t.integer "views_count", default: 0
+    t.datetime "published_at"
+    t.timestamps
+
+    t.index ["guild_id"], name: "index_announcements_on_guild_id"
+    t.index ["author_id"], name: "index_announcements_on_author_id"
+  end
+
+  # Add foreign keys
+  add_foreign_key "characters", "guilds"
+  add_foreign_key "characters", "users"
+  add_foreign_key "event_types", "guilds"
+  add_foreign_key "raids", "guilds"
+  add_foreign_key "raids", "event_types"
+  add_foreign_key "raid_attendances", "raids"
+  add_foreign_key "raid_attendances", "characters"
+  add_foreign_key "item_awards", "raids"
+  add_foreign_key "item_awards", "characters"
+  add_foreign_key "dkp_adjustments", "guilds"
+  add_foreign_key "dkp_adjustments", "characters"
+  add_foreign_key "announcements", "guilds"
+  add_foreign_key "announcements", "users", column: "author_id"
 end
 ```
 

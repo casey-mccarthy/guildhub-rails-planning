@@ -1,59 +1,57 @@
 # Implementation Roadmap
-## GuildHub - Sprint-by-Sprint Development Plan
+## GuildHub - P99 EverQuest DKP System (Simplified)
 
-**Version:** 1.0
+**Version:** 2.0 (P99-Focused)
 **Date:** October 19, 2025
-**Duration:** 12 months (24 sprints of 2 weeks each)
-**Team Size:** 2-4 developers
+**Duration:** 8 months (16 sprints of 2 weeks each)
+**Team Size:** 1-2 developers (or solo with volunteer help)
+**Scope:** Single DKP pool, P99 only, no calendar, no plugins/themes
 
 ---
 
 ## Table of Contents
 1. [Overview](#overview)
-2. [Phase 1: Foundation (Sprints 1-8)](#phase-1-foundation)
-3. [Phase 2: Core Features (Sprints 9-16)](#phase-2-core-features)
-4. [Phase 3: Advanced Features (Sprints 17-24)](#phase-3-advanced-features)
-5. [Sprint Templates](#sprint-templates)
+2. [Phase 1: Foundation (Months 1-2)](#phase-1-foundation)
+3. [Phase 2: Core DKP System (Months 3-4)](#phase-2-core-dkp-system)
+4. [Phase 3: Content & Polish (Months 5-6)](#phase-3-content-polish)
+5. [Phase 4: Migration & Launch (Months 7-8)](#phase-4-migration-launch)
 6. [Definition of Done](#definition-of-done)
 
 ---
 
 ## Overview
 
-### Project Timeline
+### Project Timeline (Simplified P99 Focus)
 
 ```mermaid
 gantt
-    title GuildHub Development Timeline
+    title GuildHub P99 Development Timeline
     dateFormat YYYY-MM-DD
-    section Phase 1
-    Foundation Setup           :2025-10-20, 4w
-    MVP Core Features         :4w
-    DKP System               :4w
-    Testing & Refinement     :4w
+    section Phase 1 (Months 1-2)
+    Rails Setup & Discord Auth  :2025-11-01, 4w
+    Guild & Character Models    :4w
 
-    section Phase 2
-    Calendar & Events        :2026-02-17, 4w
-    Content Management       :4w
-    Portal System           :4w
-    Migration Tools         :4w
+    section Phase 2 (Months 3-4)
+    Single DKP Pool System      :2026-01-01, 4w
+    Raid & Item Awards          :4w
 
-    section Phase 3
-    Advanced Features       :2026-06-15, 4w
-    Integrations           :4w
-    Polish & Performance   :4w
-    Launch Preparation     :4w
+    section Phase 3 (Months 5-6)
+    Announcements & Dashboard   :2026-03-01, 4w
+    Discord Bot & Polish        :4w
+
+    section Phase 4 (Months 7-8)
+    Migration Tools             :2026-05-01, 4w
+    Testing & Launch            :4w
 ```
 
 ### Delivery Milestones
 
-| Milestone | Sprint | Date | Deliverables |
-|-----------|--------|------|--------------|
-| **M1: Foundation** | Sprint 4 | Nov 17, 2025 | Rails app, Auth, Basic models |
-| **M2: MVP** | Sprint 8 | Jan 12, 2026 | DKP tracking, Raid management |
-| **M3: Feature Complete** | Sprint 16 | May 10, 2026 | All core features, Calendar, CMS |
-| **M4: Production Ready** | Sprint 20 | Jul 5, 2026 | Migration tools, Polish |
-| **M5: Public Launch** | Sprint 24 | Sep 1, 2026 | Full launch with marketing |
+| Milestone | Month | Date | Deliverables |
+|-----------|-------|------|--------------|
+| **M1: Foundation** | Month 2 | Dec 2025 | Rails 8 app, Discord OAuth, Guild/Character models |
+| **M2: Core DKP** | Month 4 | Feb 2026 | DKP tracking, Raids, Item awards, Standings |
+| **M3: Polish** | Month 6 | Apr 2026 | Announcements, Dashboard, Discord bot, Analytics |
+| **M4: Launch** | Month 8 | Jun 2026 | Migration tools, Documentation, 2-3 pilot guilds |
 
 ---
 
