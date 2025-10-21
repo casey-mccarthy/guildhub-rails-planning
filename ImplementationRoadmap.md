@@ -7,6 +7,8 @@
 **Team Size:** 1-2 developers (or solo with volunteer help)
 **Scope:** Single DKP pool, P99 only, no calendar, no plugins/themes
 
+> **📋 NOTE:** This document provides high-level sprint planning and milestones. For **detailed task breakdown** with story points, acceptance criteria, and time estimates for each task, see **[TASKS.md](TASKS.md)** which contains 170+ individual tasks across 14 epics.
+
 ---
 
 ## Table of Contents
@@ -55,10 +57,12 @@ gantt
 
 ---
 
-## Phase 1: Foundation (Sprints 1-8)
+## Phase 1: Foundation (Sprints 1-4, Months 1-2)
+
+> **Note:** Sprints 9-24 from the original 12-month plan have been removed. This is now an 8-month plan (16 sprints). See **[TASKS.md](TASKS.md)** for the complete P99-focused implementation breakdown.
 
 ### Sprint 1: Project Setup & Foundation
-**Duration:** Oct 20 - Nov 2, 2025
+**Duration:** Nov 1 - Nov 14, 2025
 **Theme:** Get the Rails foundation in place
 
 #### Stories
@@ -447,7 +451,24 @@ gantt
 
 ---
 
-## Phase 2: Core Features (Sprints 9-16)
+## ⚠️ IMPORTANT: Sprint Details Beyond This Point Are From Original 12-Month Plan
+
+> **The detailed sprint breakdown below (Sprints 9-24) is from the original multi-game, 12-month plan and includes features that have been removed in the P99-focused version:**
+> - ❌ Calendar & Event Signups (Sprints 9-10) - Removed (P99 guilds use Discord)
+> - ❌ Full CMS (Sprints 11-12) - Simplified to basic announcements
+> - ❌ Portal System (Sprint 13) - Simplified dashboard only
+> - ❌ Multiple DKP Pools - Consolidated to single pool
+>
+> **For the current P99-focused 8-month implementation plan (16 sprints), see:**
+> - **[TASKS.md](TASKS.md)** - Comprehensive task breakdown with 166 story points across 14 epics
+> - Phases 2-4: Core DKP → Content & Polish → Migration & Launch
+> - Timeline: November 2025 - June 2026
+>
+> The content below is retained for historical reference only.
+
+---
+
+## Phase 2: Core Features (Sprints 9-16) - ⚠️ DEPRECATED
 
 ### Sprint 9: Calendar Foundation
 **Duration:** Feb 9 - Feb 22, 2026

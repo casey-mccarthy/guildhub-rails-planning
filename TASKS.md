@@ -1,9 +1,10 @@
 # GuildHub Implementation Tasks
 ## Project 1999 EverQuest DKP System
 
-**Version:** 1.0
+**Version:** 1.0 (Aligned with PRD v2.0 P99-Focused)
 **Date:** October 19, 2025
 **Project Duration:** 8 months (16 sprints × 2 weeks)
+**Timeline:** November 2025 - June 2026
 **Target:** Rails 8.x on Ruby 3.3+ with PostgreSQL 16+
 
 ---
@@ -69,7 +70,7 @@ gantt
 | **E13** | Documentation & Guides | 8 | P1 | E12 |
 | **E14** | Testing & Launch | 13 | P0 | E12, E13 |
 
-**Total Story Points:** ~170 SP (approximately 8 months at 20-25 SP/month for 1-2 devs)
+**Total Story Points:** 166 SP (approximately 8 months at 20-25 SP/month for 1-2 devs)
 
 ---
 

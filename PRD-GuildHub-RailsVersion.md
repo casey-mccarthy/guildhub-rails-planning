@@ -3,11 +3,11 @@
 ### Ruby on Rails Implementation
 
 **Project Name:** GuildHub (Modern DKP System for Project 1999 EverQuest)
-**Version:** 1.0
+**Version:** 2.0 (P99-Focused)
 **Date:** October 19, 2025
-**Status:** Planning Phase
+**Status:** Planning Complete
 **Target Game:** Project 1999 EverQuest (Classic EQ)
-**Target Launch:** Q2 2026
+**Target Launch:** June 2026
 **License:** GNU Affero General Public License v3
 
 ---
@@ -154,7 +154,7 @@ EQdkpPlus, a widely-used guild management system for MMORPG communities, has bee
 | **Testing Framework** | Limited/Custom | RSpec/MiniTest |
 | **API Support** | Basic/Custom | Rails API mode, GraphQL |
 | **WebSockets** | Manual | ActionCable built-in |
-| **Background Jobs** | Cron scripts | Sidekiq/Resque |
+| **Background Jobs** | Cron scripts | Solid Queue (Rails 8 built-in) |
 | **Deployment** | FTP/Manual | Capistrano/Docker/Heroku |
 | **Cloud Native** | Limited | Native support |
 
